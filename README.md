@@ -3,6 +3,8 @@
 A status panel for a 3840x1100 display, styled after the ship's computers in *Alien*.
 It focuses on PC sensors, with a status log and a read-only list of who is in up to three Discord voice channels.
 
+![The panel running on simulated data: the GPU temperature climbs into caution, then returns to nominal](assets/panel.gif)
+
 ## Run
 
 Needs Windows, the .NET 10 SDK and the WebView2 runtime (included with Windows 11).
