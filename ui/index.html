@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NostromoInfoPanel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="processors"></div>
+  <section id="gauges" aria-label="Memory, storage and network"></section>
+  <aside>
+    <div class="status">
+      <strong id="sys-state">Nominal</strong>
+      <time id="clock">00:00:00</time>
+    </div>
+    <dl class="facts-line">
+      <div><dt>Date</dt><dd id="date"></dd></div>
+      <div><dt>Uptime</dt><dd id="uptime">--</dd></div>
+      <div><dt>Sensors</dt><dd id="link">Connecting</dd></div>
+    </dl>
+    <div id="channels" aria-label="Voice channels"></div>
+    <ol id="log" aria-label="Log"></ol>
+  </aside>
+  <div id="controls" role="group" aria-label="Panel controls" hidden>
+    <label>Brightness <input id="level" type="range" min="0" max="100"><output id="level-value"></output></label>
+    <button id="blank-now">Blank</button>
+    <button data-send="settings">Settings</button>
+    <button data-send="close">Close panel</button>
+  </div>
+  <div class="crt" aria-hidden="true"></div>
+</main>
+<div id="shade" aria-hidden="true"></div>
+<div id="blank" hidden></div>
+<script src="panel.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

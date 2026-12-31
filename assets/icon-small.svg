@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- For 24px and below: only the parts that survive, on a 64-unit grid so they land on whole pixels at 16px. -->
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d5c6"/><stop offset=".5" stop-color="#aeac9e"/><stop offset="1" stop-color="#7b7a70"/></linearGradient>
+    <radialGradient id="glass" cx=".5" cy=".48" r=".72"><stop offset="0" stop-color="#0c5533"/><stop offset=".6" stop-color="#062a19"/><stop offset="1" stop-color="#010805"/></radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dffa0" stop-opacity=".42"/><stop offset="1" stop-color="#4dffa0" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <clipPath id="clip"><rect x="64" y="64" width="896" height="576" rx="104"/></clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bezel)"/>
+  <rect x="64" y="64" width="896" height="576" rx="104" fill="url(#glass)"/>
+  <g clip-path="url(#clip)">
+    <path d="M44 530 L240 360 L420 550 L640 340 L800 510 L980 400 V660 H44Z" fill="url(#area)"/>
+    <rect x="192" y="192" width="320" height="64" fill="#4dffa0"/>
+    <path d="M44 530 L240 360 L420 550 L640 340 L800 510 L980 400" fill="none" stroke="#7dffba" stroke-width="58" stroke-linejoin="round"/>
+  </g>
+
+  <rect x="64" y="704" width="896" height="256" rx="56" fill="#080908"/>
+  <rect x="64" y="768" width="128" height="128" rx="14" fill="#fbefc4"/><rect x="64" y="768" width="128" height="128" rx="14" fill="url(#cap)"/>
+  <rect x="256" y="768" width="128" height="128" rx="14" fill="#fbefc4"/><rect x="256" y="768" width="128" height="128" rx="14" fill="url(#cap)"/>
+  <rect x="448" y="768" width="128" height="128" rx="14" fill="#ffb02e"/><rect x="448" y="768" width="128" height="128" rx="14" fill="url(#cap)"/>
+  <rect x="640" y="768" width="128" height="128" rx="14" fill="#4b4840"/><rect x="640" y="768" width="128" height="128" rx="14" fill="url(#cap)"/>
+  <rect x="832" y="768" width="128" height="128" rx="14" fill="#f0522f"/><rect x="832" y="768" width="128" height="128" rx="14" fill="url(#cap)"/>
+</svg>

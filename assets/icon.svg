@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Everything important sits inside the centre circle, because Discord crops to one. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f3d"/><stop offset="1" stop-color="#1b1d1c"/></linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2cfc0"/><stop offset=".5" stop-color="#a9a799"/><stop offset="1" stop-color="#7b7a70"/></linearGradient>
+    <linearGradient id="recess" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0d0c"/><stop offset="1" stop-color="#3a3b36"/></linearGradient>
+    <radialGradient id="glass" cx=".5" cy=".48" r=".72"><stop offset="0" stop-color="#0c5533"/><stop offset=".6" stop-color="#062a19"/><stop offset="1" stop-color="#010805"/></radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dffa0" stop-opacity=".42"/><stop offset="1" stop-color="#4dffa0" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="ivory" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#d9c58c"/></radialGradient>
+    <radialGradient id="amber" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#ffd467"/><stop offset="1" stop-color="#e88a12"/></radialGradient>
+    <radialGradient id="orange" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#d93a1c"/></radialGradient>
+    <radialGradient id="off" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#4b4840"/><stop offset="1" stop-color="#2a2823"/></radialGradient>
+    <pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="#000" opacity=".38"/></pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity=".6"/></filter>
+    <path id="screen" d="M290 234 Q512 216 734 234 Q790 238 794 294 Q804 430 794 566 Q790 622 734 626 Q512 644 290 626 Q234 622 230 566 Q220 430 230 294 Q234 238 290 234Z"/>
+    <path id="trace" d="M220 520 L292 462 L346 500 L416 412 L482 540 L548 440 L612 556 L682 420 L738 482 L804 440"/>
+    <clipPath id="clip"><use href="#screen"/></clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#plate)"/>
+
+  <g filter="url(#shadow)"><rect x="142" y="132" width="740" height="760" rx="120" fill="url(#bezel)"/></g>
+  <rect x="148" y="138" width="728" height="748" rx="114" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
+  <rect x="196" y="198" width="632" height="464" rx="84" fill="url(#recess)"/>
+
+  <g clip-path="url(#clip)">
+    <use href="#screen" fill="url(#glass)"/>
+    <g stroke="#4dffa0" stroke-opacity=".2" stroke-width="3"><path d="M220 460H804M220 540H804M340 380V640M460 380V640M580 380V640M700 380V640"/></g>
+    <path d="M220 384H804" stroke="#ffa81f" stroke-width="7" stroke-dasharray="20 14"/>
+    <path d="M220 520 L292 462 L346 500 L416 412 L482 540 L548 440 L612 556 L682 420 L738 482 L804 440 V650 H220Z" fill="url(#area)"/>
+    <use href="#trace" fill="none" stroke="#4dffa0" stroke-width="30" stroke-linejoin="round" filter="url(#glow)" opacity=".75"/>
+    <use href="#trace" fill="none" stroke="#8dffc4" stroke-width="16" stroke-linejoin="round"/>
+    <g font-family="Bahnschrift, sans-serif" font-weight="600">
+      <rect x="282" y="280" width="232" height="66" fill="#4dffa0"/>
+      <text x="398" y="331" font-size="50" text-anchor="middle" fill="#03150c">Nominal</text>
+      <text x="742" y="350" font-size="96" text-anchor="end" fill="#8dffc4">43°</text>
+    </g>
+    <use href="#screen" fill="url(#scan)"/>
+    <path d="M230 294 Q234 238 290 234 Q512 216 734 234 Q790 238 794 294 L794 330 Q512 372 230 330Z" fill="url(#shine)"/>
+  </g>
+
+  <rect x="190" y="730" width="644" height="104" rx="18" fill="#0d0e0d" stroke="#565a55" stroke-width="4"/>
+  <g stroke="#000" stroke-opacity=".5" stroke-width="3">
+    <rect x="206" y="746" width="76" height="72" rx="10" fill="url(#ivory)"/>
+    <rect x="295" y="746" width="76" height="72" rx="10" fill="url(#ivory)"/>
+    <rect x="384" y="746" width="76" height="72" rx="10" fill="url(#amber)"/>
+    <rect x="473" y="746" width="76" height="72" rx="10" fill="url(#ivory)"/>
+    <rect x="562" y="746" width="76" height="72" rx="10" fill="url(#off)"/>
+    <rect x="651" y="746" width="76" height="72" rx="10" fill="url(#orange)"/>
+    <rect x="740" y="746" width="76" height="72" rx="10" fill="url(#ivory)"/>
+  </g>
+</svg>

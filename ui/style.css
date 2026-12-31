@@ -1,0 +1,122 @@
+/* Designed for a 3840x1100 display at 150% scaling: a 2560x733 stage. */
+:root {
+  --bg: #000;
+  --line: #0f4a2c;
+  --dim: #35b377;
+  --fg: #4dffa0;
+  --amber: #ffa81f;
+  --red: #ff4630;
+  --glow: 0 0 12px rgb(77 255 160 / .5);
+  --label: Bahnschrift, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#stage {
+  position: absolute; left: 0; top: 0; width: 2560px; height: 733px;
+  transform-origin: 0 0; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 420px 500px;
+  background: var(--bg); color: var(--fg);
+  font: 24px/1.3 "Cascadia Mono", Consolas, monospace; text-shadow: var(--glow);
+}
+#stage > * { min-width: 0; min-height: 0; padding: 26px 30px; }
+#gauges, aside { border-left: 2px solid var(--line); }
+.warn { color: var(--amber); }
+.crit { color: var(--red); }
+
+/* Processors */
+#processors { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.processor { display: flex; flex-direction: column; min-width: 0; }
+.plate { display: flex; align-items: baseline; gap: 18px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+.plate h2 { font: 600 34px/1.1 var(--label); }
+.plate span { color: var(--dim); font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.readout { display: flex; justify-content: space-between; align-items: flex-end; margin: 14px 0 18px; }
+.readout b { font: 600 124px/.9 var(--label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout small { font-size: 46px; }
+.facts { display: grid; grid-template-columns: 90px 130px 100px; gap: 22px; }
+.facts span { display: block; color: var(--dim); font: 20px/1.3 var(--label); }
+.facts em { font-style: normal; font-size: 32px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Graph: temperature and load share a 0-100 scale */
+.graph { flex: 1; min-height: 0; position: relative; margin: 0 40px 34px 48px; border: 2px solid var(--line); border-top: 0; border-right: 0; }
+.graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.graph .load { fill: var(--dim); fill-opacity: .35; }
+.graph .temp { fill: none; stroke: currentColor; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.grid { position: absolute; left: 0; right: 0; height: 2px; background: var(--line); opacity: .6; }
+.scale { position: absolute; color: var(--dim); font-size: 18px; line-height: 1; white-space: nowrap; }
+.scale.y { right: calc(100% + 16px); transform: translateY(-50%); }
+.scale.x { top: calc(100% + 16px); transform: translateX(-50%); }
+.tick { position: absolute; background: var(--dim); }
+.tick.y { right: 100%; width: 10px; height: 2px; }
+.tick.x { top: 100%; width: 2px; height: 6px; }
+.tick.x.major { height: 12px; }
+.limit { position: absolute; left: 0; right: 0; border-top: 2px dashed; opacity: .75; }
+.limit::after { content: attr(data-value); position: absolute; left: calc(100% + 8px); top: -11px; font-size: 18px; line-height: 1; }
+.key { display: flex; gap: 26px; margin-left: 48px; color: var(--dim); font: 20px/1 var(--label); }
+.key i { display: inline-block; width: 24px; margin-right: 10px; vertical-align: middle; }
+.key .k-temp { height: 4px; background: var(--fg); }
+.key .k-load { height: 14px; background: var(--dim); opacity: .5; }
+
+/* Gauges */
+#gauges { display: flex; flex-direction: column; justify-content: space-between; }
+.gauge div:first-child { display: flex; justify-content: space-between; align-items: baseline; }
+.gauge .label { font: 600 26px/1.2 var(--label); }
+.gauge .value { font-size: 32px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { height: 26px; background: var(--line); position: relative; margin-top: 12px; }
+.bar i { position: absolute; inset: 0; background: currentColor; transform-origin: left; transform: scaleX(0); transition: transform .5s linear; }
+.bar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9px, var(--bg) 9px 12px); }
+.bar .mark { position: absolute; top: -9px; width: 3px; height: 9px; background: currentColor; }
+
+/* Status, voice and log */
+aside { display: flex; flex-direction: column; }
+.status { display: flex; justify-content: space-between; align-items: center; }
+#sys-state { background: var(--fg); color: var(--bg); font: 600 34px/1 var(--label); padding: 12px 18px 10px; text-shadow: none; }
+#sys-state.warn { background: var(--amber); }
+#sys-state.crit { background: var(--red); }
+#clock { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.facts-line { display: flex; justify-content: space-between; gap: 14px; margin: 20px 0; padding: 12px 0; border: solid var(--line); border-width: 2px 0; }
+.facts-line dt { color: var(--dim); font: 18px/1.3 var(--label); }
+.facts-line dd { font-size: 20px; margin: 0; white-space: nowrap; }
+#channels { flex: 0 1 auto; min-height: 0; margin: 0 -10px; padding: 0 10px; overflow-y: auto; scrollbar-width: none; }
+.channel { margin-bottom: 18px; }
+.channel header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 4px; }
+.channel h2 { font: 600 28px/1.2 var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel header span { color: var(--dim); }
+.channel ul { list-style: none; padding: 0; }
+.channel li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 0 -10px; padding: 2px 10px; }
+.channel li b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel li span { font: 19px var(--label); color: var(--amber); }
+.busy ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.busy li { min-width: 0; font-size: 21px; }
+#log { flex: 1 0 132px; min-height: 0; list-style: none; padding: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 20px; }
+#log li { display: grid; grid-template-columns: 76px 1fr; padding: 2px 0; overflow-wrap: anywhere; }
+#log time { color: var(--dim); }
+#log li:last-child span::after { content: "\2588"; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Control bar, opened by a tap. Sized for fingers. */
+#stage > #controls {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 20px;
+  display: flex; align-items: center; gap: 20px; background: var(--bg); border: 2px solid var(--fg); box-shadow: 0 0 0 26px rgb(0 0 0 / .7);
+}
+#controls[hidden], #controls [hidden] { display: none !important; }
+#controls button {
+  height: 84px; padding: 4px 34px 0; background: var(--line); color: var(--fg); border: 0;
+  font: 600 28px/1 var(--label); white-space: nowrap; text-shadow: inherit;
+}
+#controls button:active { background: var(--fg); color: var(--bg); text-shadow: none; }
+#controls label { display: flex; align-items: center; gap: 20px; margin: 0 24px; font: 600 28px/1 var(--label); }
+#controls output { width: 5ch; font: 28px/1 "Cascadia Mono", Consolas, monospace; text-align: right; }
+#level { appearance: none; width: 560px; height: 84px; margin: 0; background: transparent; touch-action: none; }
+#level::-webkit-slider-runnable-track { height: 26px; background: repeating-linear-gradient(90deg, var(--dim) 0 9px, transparent 9px 12px); }
+#level::-webkit-slider-thumb { appearance: none; width: 44px; height: 76px; margin-top: -25px; background: var(--fg); border: 0; }
+#shade, #blank { position: fixed; inset: 0; background: #000; }
+#shade { opacity: 0; pointer-events: none; }
+#blank { cursor: none; }
+
+/* Static scanlines: cheap to draw, no per-frame repaint. At 150% scaling each
+   4px period is exactly 6 device pixels, so the lines stay crisp. The faint green
+   rows keep them visible over empty black areas too. */
+#stage > .crt { position: absolute; inset: 0; pointer-events: none; padding: 0; background: repeating-linear-gradient(0deg,
+  rgb(0 0 0 / .55) 0 2px, rgb(77 255 160 / .045) 2px 4px); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
